@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff9500">
+<title>REDOUANE CALCULATOR</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101010;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.calculator {
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+}
+h2 {
+  text-align: center;
+  color: #ff9500;
+  letter-spacing: 2px;
+}
+#display {
+  width: 100%;
+  height: 100px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  font-size: 35px;
+  text-align: right;
+  padding: 15px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+button {
+  height: 70px;
+  border: none;
+  border-radius: 18px;
+  font-size: 25px;
+  color: white;
+  background: #333;
+}
+button:active {
+  opacity: 0.7;
+}
+.operator {
+  background: #ff9500;
+}
+.clear {
+  background: #b83232;
+}
+.equal {
+  background: #ff9500;
+  grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+<div class="calculator">
+  <h2>REDOUANE CALCULATOR</h2>
+
+  <input id="display" readonly value="0">
+
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">AC</button>
+    <button onclick="deleteLast()">DEL</button>
+    <button onclick="percent()">%</button>
+    <button class="operator" onclick="add('/')">÷</button>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="operator" onclick="add('*')">×</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="operator" onclick="add('-')">−</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+ <زر Class="مشغل" onclick="إضافة ('+') ">+</زر> <button class="operator" onclick="add('+')">+</button>
+
+ <زر onclick="إضافة ('0') ">0</زر> <button onclick="add('0')">0</button>
+ <زر على انقر ="إضافة ('.') ">.</زر> <button onclick="add('.')">.</button>
+ <زر Class="المساواة" onclick="حساب () ">=</زر> <button class="equal" onclick="calculate()">=</button>
+ </div> </div>
+</div>div>
+
+<النص>script>
+عرض المحتوى = document.getElementById ("العرض") ؛
+
+function add(value) {
+ إذا (display.value == "0" || display.value == "Error") { 
+    display.value = value;
+ } أخرى { 
+    display.value += value;
+ } 
+}
+
+function clearDisplay() {
+  display.value = "0";
+}
+
+function deleteLast() {
+  display.value = display.value.slice(0, -1) || "0";
+}
+
+function percent() {
+  let n = Number(display.value);
+  if (!isNaN(n)) display.value = String(n / 100);
+}
+
+function calculate() {
+ حاول { 
+    const expression = display.value;
+    if (!/^[0-9+\-*/.() ]+$/.test(expression)) {
+      throw new Error();
+ } 
+    const result = Function('"use strict"; return (' + expression + ')')();
+    if (!Number.isFinite(result)) throw new Error();
+    display.value = String(Number(result.toFixed(10)));
+  } catch {
+    display.value = "Error";
+  }
+}
+</script>
+</body>
+</html>
