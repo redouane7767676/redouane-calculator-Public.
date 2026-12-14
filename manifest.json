@@ -1,8 +1,13 @@
+
 {
-  "اسم": "آلة حاسبة رضوان",
-  "Short_name": "ريدوان",
-  "start_url": ."/",
-  "العرض": "مستقل",
-  "الخلفية_اللون": "#101010",
-  "الموضوع_الألوان": "#ff9500"
+  "id": "./",
+  "name": "REDOUANE CALCULATOR",
+  "short_name": "REDOUANE",
+  "description": "A simple and fast calculator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101010",
+  "theme_color": "#ff9500"
 }
